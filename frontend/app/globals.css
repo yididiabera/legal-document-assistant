@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global dark background with subtle radial glow */
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(255,255,255,0.06), transparent 60%),
+              radial-gradient(1000px 600px at 120% 10%, rgba(88,101,242,0.08), transparent 50%),
+              #0b0b0b;
+  min-height: 100vh;
+}
+
+/* Minimal scrollbar styling (WebKit) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #333;
+  border-radius: 10px;
+}
+
+/* Glass utility (optional if not using Tailwind plugin) */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+}
