@@ -14,7 +14,7 @@ You can replace it with another PDF later, or set `LEGAL_DOCUMENT_PATH` in `back
 
 - `backend/app/api/app.py`: FastAPI + WebSocket streaming API
 - `backend/app/core/orchestrator/legal_rag.py`: retrieval, critique, generation, refinement, and fallback orchestration
-- `backend/app/rag/ingestion/pdf_loader.py`: local PDF discovery and page extraction
+- `backend/app/rag/ingestion/pdf_loader.py`: page-level text extraction with `pypdf` and an optional OCR fallback
 - `backend/app/rag/chunking/legal_chunker.py`: legal-text chunking with citation-aware metadata
 - `backend/app/adapters/vector_store/chroma_store.py`: ChromaDB storage and retrieval
 - `backend/app/adapters/llm/openai_adapter.py`: OpenAI Responses API integration
@@ -49,6 +49,8 @@ Ingest the PDF:
 ```powershell
 venv311\Scripts\python -m app.services.ingester --rebuild
 ```
+
+For scanned English PDFs, install Poppler (`pdftoppm`) and Tesseract with English language data (`eng`). Put both executables on `PATH` before running ingestion. The loader uses OCR on pages where `pypdf` finds no embedded text and keeps the original page numbers for citations. If OCR yields no text on a page, ingestion skips that page and logs its number. OCR accuracy depends on scan quality.
 
 Run the API:
 
